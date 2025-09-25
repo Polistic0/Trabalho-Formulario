@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 80px;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: blue;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+        button:disabled {
+            background-color: #ccc;
+        }
+        .success {
+            display: none;
+            background-color: #d4edda;
+            color: green;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Contato</h1>
+        <form id="form">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+            
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="assunto">Assunto:</label>
+            <select id="assunto" name="assunto" required>
+                <option value="">Selecione</option>
+                <option value="suporte">Suporte</option>
+                <option value="duvida">Dúvida</option>
+                <option value="sugestao">Sugestão</option>
+            </select>
+            
+            <label for="msg">Mensagem:</label>
+            <textarea id="msg" name="msg" required></textarea>
+            
+            <label>
+                <input type="checkbox" id="check"> Aceito os termos
+            </label>
+            
+            <button type="submit" id="btn" disabled>Enviar</button>
+        </form>
+        
+        <div id="sucesso" class="success">
+            Obrigado! Mensagem enviada com sucesso.
+        </div>
+    </div>
+
+    <script>
+        var form = document.getElementById('form');
+        var check = document.getElementById('check');
+        var btn = document.getElementById('btn');
+        var sucesso = document.getElementById('sucesso');
+
+        // Habilita o botão se o checkbox estiver marcado
+        check.addEventListener('change', function() {
+            if (this.checked) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        });
+
+        // Quando enviar o formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Não recarrega a página
+            
+            // Verifica se o form é válido
+            if (form.checkValidity() && check.checked) {
+                sucesso.style.display = 'block'; // Mostra mensagem
+                form.reset(); // Limpa o formulário
+                btn.disabled = true; // Desabilita botão
+                check.checked = false; // Desmarca checkbox
+            }
+        });
+    </script>
+</body>
+</html>
